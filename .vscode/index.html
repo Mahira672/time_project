@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clock</title>
+</head>
+<body>
+
+<div class="MyWatch">
+    <span class="H"></span>
+    <span class="M"></span>
+    <span class="date"></span>
+</div>
+
+<script>
+function myTime(){
+    var myDate = new Date();
+
+    var hr = myDate.getHours();
+    var min = (myDate.getMinutes()<10) ? "0" + myDate.getMinutes() : myDate.getMinutes();
+    var sec = (myDate.getSeconds()<10) ? "0" + myDate.getSeconds() : myDate.getSeconds();
+
+    var M = (hr >= 12) ? "PM" : "AM";
+
+    if(hr == 0){
+        hr = 12;
+    }
+    else if(hr > 12){
+        hr = hr - 12;
+    }
+
+    var currentTime = hr + ":" + min + ":" + sec;
+
+    document.getElementsByClassName("H")[0].innerHTML = currentTime;
+    document.getElementsByClassName("M")[0].innerHTML = M;
+
+    var myDay = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+    var myMonth = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+    var day = myDate.getDate();
+
+    var currentDate = myDay[myDate.getDay()] + ", " + myMonth[myDate.getMonth()] + " " + day;
+
+    document.getElementsByClassName("date")[0].innerHTML = currentDate;
+}
+
+myTime();
+setInterval(function(){
+    myTime();
+},1000);
+</script>
+
+</body>
+</html>
